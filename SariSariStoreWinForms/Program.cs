@@ -10,17 +10,18 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
 
-        string path = Environment.GetEnvironmentVariable("SARI_SARI_JSON")
-                      ?? Path.Combine(AppContext.BaseDirectory, "products.json");
+        string connectionString =
+            Environment.GetEnvironmentVariable("SARI_SARI_SQL")
+            ?? @"Server=(localdb)\MSSQLLocalDB;Database=SariSariStore;Trusted_Connection=True;TrustServerCertificate=True;";
 
         IInventoryService service;
         try
         {
-            service = new InventoryService(new JsonProductRepository(path));
+            service = new InventoryService(new SqlProductRepository(connectionString));
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Hindi mabuksan ang JSON file: " + ex.Message,
+            MessageBox.Show("Hindi makakonekta sa database: " + ex.Message,
                 "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }

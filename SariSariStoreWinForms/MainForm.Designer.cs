@@ -93,7 +93,7 @@
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Calibri", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(591, 68);
+            label1.Location = new Point(591, 69);
             label1.Name = "label1";
             label1.Size = new Size(81, 23);
             label1.TabIndex = 3;
